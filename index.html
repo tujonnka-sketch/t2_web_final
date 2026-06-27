@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>t2 CAMPUS — Другие правила студенческой жизни</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --t2-black: #000000;
+            --t2-white: #ffffff;
+            --t2-pink: #ff2d78;
+            --t2-lime: #c8f034;
+            --t2-blue: #00a6ff;
+            --t2-electric: #0066ff;
+            --t2-gray: #f0f4f8;
+            --t2-dark: #1a1a1a;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+            color: var(--t2-black);
+            background: var(--t2-white);
+            line-height: 1.5;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border-bottom: 2px solid var(--t2-black);
+            padding: 1rem 2rem;
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-logo {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--t2-black);
+            letter-spacing: -2px;
+        }
+        
+        .nav-logo span {
+            color: var(--t2-blue);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--t2-black);
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--t2-pink);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--t2-blue);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            position: relative;
+            overflow: hidden;
+            padding: 8rem 2rem 4rem;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -10%;
+            right: -5%;
+            width: 600px;
+            height: 600px;
+            background: var(--t2-pink);
+            border-radius: 50%;
+            opacity: 0.1;
+            filter: blur(80px);
+        }
+        
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -10%;
+            left: -5%;
+            width: 500px;
+            height: 500px;
+            background: var(--t2-lime);
+            border-radius: 50%;
+            opacity: 0.15;
+            filter: blur(80px);
+        }
+        
+        .hero-content {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            max-width: 1000px;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: var(--t2-lime);
+            color: var(--t2-black);
+            padding: 0.6rem 2rem;
+            font-size: 0.9rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 2.5rem;
+            border: 3px solid var(--t2-black);
+            box-shadow: 5px 5px 0 var(--t2-black);
+        }
+        
+        .hero-title {
+            font-size: clamp(4rem, 10vw, 8rem);
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -4px;
+        }
+        
+        .hero-title .t2 {
+            color: var(--t2-blue);
+        }
+        
+        .hero-title .campus {
+            color: var(--t2-black);
+        }
+        
+        .hero-slogan {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            color: var(--t2-black);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--t2-dark);
+            font-weight: 400;
+            margin-bottom: 3rem;
+        }
+        
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            background: var(--t2-pink);
+            color: var(--t2-white);
+            padding: 1.5rem 3rem;
+            font-size: 1.2rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+            border: 4px solid var(--t2-black);
+            box-shadow: 6px 6px 0 var(--t2-black);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .hero-cta:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 8px 8px 0 var(--t2-black);
+            background: var(--t2-blue);
+        }
+        
+        .hero-partners {
+            margin-top: 5rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .hero-partners span {
+            color: var(--t2-dark);
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .partner-logo {
+            background: var(--t2-white);
+            padding: 1rem 2rem;
+            border: 3px solid var(--t2-black);
+            font-weight: 900;
+            font-size: 1.3rem;
+            box-shadow: 4px 4px 0 var(--t2-black);
+        }
+        
+        /* Sections Common */
+        section {
+            padding: 6rem 2rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-label {
+            display: inline-block;
+            background: var(--t2-pink);
+            color: var(--t2-white);
+            padding: 0.6rem 1.5rem;
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+            border: 3px solid var(--t2-black);
+            box-shadow: 4px 4px 0 var(--t2-black);
+        }
+        
+        .section-title {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+            letter-spacing: -2px;
+        }
+        
+        .section-subtitle {
+            font-size: 1.3rem;
+            color: var(--t2-dark);
+            max-width: 700px;
+            margin-bottom: 3rem;
+            font-weight: 400;
+        }
+        
+        /* Tariff Section */
+        .tariff {
+            background: var(--t2-white);
+        }
+        
+        .tariff-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .tariff-card {
+            background: var(--t2-white);
+            border: 3px solid var(--t2-black);
+            padding: 2rem;
+            box-shadow: 6px 6px 0 var(--t2-black);
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .tariff-card:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 9px 9px 0 var(--t2-blue);
+            border-color: var(--t2-blue);
+        }
+        
+        .tariff-card.featured {
+            background: var(--t2-black);
+            color: var(--t2-white);
+            border: 3px solid var(--t2-lime);
+            box-shadow: 6px 6px 0 var(--t2-lime);
+        }
+        
+        .tariff-card.featured:hover {
+            box-shadow: 9px 9px 0 var(--t2-pink);
+        }
+        
+        .tariff-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            border: 3px solid var(--t2-black);
+            box-shadow: 4px 4px 0 var(--t2-black);
+        }
+        
+        .tariff-icon.blue { 
+            background: var(--t2-blue); 
+        }
+        .tariff-icon.pink { 
+            background: var(--t2-pink); 
+        }
+        .tariff-icon.lime { 
+            background: var(--t2-lime); 
+        }
+        .tariff-icon.dark { 
+            background: var(--t2-white); 
+        }
+        
+        .tariff-card h3 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .tariff-card p {
+            font-size: 1rem;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+        
+        .tariff-card.featured p {
+            opacity: 0.85;
+        }
+        
+        .tariff-value {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--t2-blue);
+            margin-top: 1.5rem;
+            letter-spacing: -1px;
+        }
+        
+        .tariff-card.featured .tariff-value {
+            color: var(--t2-lime);
+        }
+        
+        /* Price Banner */
+        .price-banner {
+            background: var(--t2-black);
+            color: var(--t2-white);
+            padding: 5rem 2rem;
+            text-align: center;
+            border-top: 4px solid var(--t2-pink);
+            border-bottom: 4px solid var(--t2-blue);
+        }
+        
+        .price-banner .price {
+            font-size: clamp(4rem, 10vw, 7rem);
+            font-weight: 900;
+            color: var(--t2-lime);
+            letter-spacing: -3px;
+            line-height: 1;
+        }
+        
+        .price-banner .price-period {
+            font-size: 1.8rem;
+            color: var(--t2-white);
+            font-weight: 600;
+        }
+        
+        .price-banner .price-note {
+            margin-top: 1.5rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        
+        /* Coworking Section */
+        .coworking {
+            background: var(--t2-gray);
+        }
+        
+        .coworking-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+        
+        .coworking-card {
+            border-radius: 0;
+            overflow: hidden;
+            position: relative;
+            height: 450px;
+            border: 4px solid var(--t2-black);
+            box-shadow: 8px 8px 0 var(--t2-black);
+        }
+        
+        .coworking-card:hover {
+            box-shadow: 12px 12px 0 var(--t2-blue);
+        }
+        
+        .coworking-card-bg {
+            position: absolute;
+            inset: 0;
+            transition: transform 0.5s;
+        }
+        
+        .coworking-card-bg.yfu {
+            background: linear-gradient(135deg, var(--t2-blue) 0%, #0066cc 100%);
+        }
+        
+        .coworking-card-bg.dgtu {
+            background: linear-gradient(135deg, var(--t2-pink) 0%, #cc2266 100%);
+        }
+        
+        .coworking-card-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2.5rem;
+            background: linear-gradient(transparent, rgba(0,0,0,0.95));
+            color: var(--t2-white);
+        }
+        
+        .coworking-card-content h3 {
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+        }
+        
+        .coworking-card-content p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+        
+        .coworking-card-tag {
+            position: absolute;
+            top: 1.5rem;
+            left: 1.5rem;
+            background: var(--t2-lime);
+            color: var(--t2-black);
+            padding: 0.7rem 1.5rem;
+            font-size: 0.9rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 3px solid var(--t2-black);
+            box-shadow: 3px 3px 0 var(--t2-black);
+        }
+        
+        /* Connection Section */
+        .connection {
+            background: linear-gradient(135deg, var(--t2-blue), var(--t2-electric));
+            color: var(--t2-white);
+            border-top: 4px solid var(--t2-black);
+        }
+        
+        .connection .section-label {
+            background: var(--t2-white);
+            color: var(--t2-blue);
+        }
+        
+        .connection .section-title {
+            color: var(--t2-white);
+        }
+        
+        .connection .section-subtitle {
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+        
+        .step {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 3px solid var(--t2-white);
+            border-radius: 0;
+            padding: 2.5rem;
+            box-shadow: 6px 6px 0 var(--t2-black);
+        }
+        
+        .step:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 9px 9px 0 var(--t2-lime);
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--t2-lime);
+            color: var(--t2-black);
+            border: 3px solid var(--t2-black);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            box-shadow: 4px 4px 0 var(--t2-black);
+        }
+        
+        .step h3 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .step p {
+            font-size: 1rem;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+        
+        /* FAQ Section */
+        .faq {
+            background: var(--t2-white);
+        }
+        
+        .faq-list {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            background: var(--t2-white);
+            border: 3px solid var(--t2-black);
+            margin-bottom: 1.5rem;
+            box-shadow: 5px 5px 0 var(--t2-black);
+            transition: all 0.3s;
+        }
+        
+        .faq-item:hover {
+            box-shadow: 7px 7px 0 var(--t2-pink);
+        }
+        
+        .faq-question {
+            padding: 2rem 2rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            background: var(--t2-white);
+            transition: background 0.3s;
+        }
+        
+        .faq-question:hover {
+            background: var(--t2-gray);
+        }
+        
+        .faq-question::after {
+            content: '+';
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--t2-pink);
+            transition: transform 0.3s;
+        }
+        
+        .faq-item.active .faq-question::after {
+            transform: rotate(45deg);
+        }
+        
+        .faq-answer {
+            padding: 0 2rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s;
+            color: var(--t2-dark);
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 0 2rem 2rem;
+            max-height: 500px;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--t2-black);
+            color: var(--t2-white);
+            padding: 5rem 2rem 2rem;
+            border-top: 4px solid var(--t2-lime);
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-col h4 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--t2-lime);
+        }
+        
+        .footer-col p, .footer-col a {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+            line-height: 1.8;
+            text-decoration: none;
+        }
+        
+        .footer-col a:hover {
+            color: var(--t2-pink);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 2rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero-partners { flex-direction: column; gap: 1rem; }
+            .coworking-grid { grid-template-columns: 1fr; }
+            section { padding: 4rem 1.5rem; }
+            .hero-cta {
+                font-size: 1rem;
+                padding: 1.2rem 2rem;
+            }
+        }
+        
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="nav-logo"><span>t2</span></div>
+            <ul class="nav-links">
+                <li><a href="#tariff">Тариф</a></li>
+                <li><a href="#coworking">Коворкинги</a></li>
+                <li><a href="#connect">Подключение</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">Новый проект 2026</div>
+            <h1 class="hero-title">
+                <span class="t2">t2</span> <span class="campus">CAMPUS</span>
+            </h1>
+            <p class="hero-slogan">Другие правила студенческой жизни</p>
+            <p class="hero-subtitle">Специальный тариф для студентов ЮФУ и ДГТУ</p>
+            <a href="#connect" class="hero-cta">Подключить тариф →</a>
+            <div class="hero-partners">
+                <span>Партнёры:</span>
+                <div class="partner-logo">ЮФУ</div>
+                <div class="partner-logo">ДГТУ</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tariff Section -->
+    <section class="tariff" id="tariff">
+        <div class="container">
+            <span class="section-label">Тариф</span>
+            <h2 class="section-title">Всё, что нужно студенту</h2>
+            <p class="section-subtitle">Специальный тариф для студентов ЮФУ и ДГТУ с уникальными преимуществами</p>
+            
+            <div class="tariff-grid">
+                <div class="tariff-card featured">
+                    <div class="tariff-icon dark">📱</div>
+                    <h3>60 ГБ интернета</h3>
+                    <p>Высокоскоростной мобильный интернет на весь месяц</p>
+                    <div class="tariff-value">60 ГБ</div>
+                </div>
+                
+                <div class="tariff-card">
+                    <div class="tariff-icon blue">📞</div>
+                    <h3>2000 минут</h3>
+                    <p>Звонки на любые номера России</p>
+                    <div class="tariff-value">2000 мин</div>
+                </div>
+                
+                <div class="tariff-card">
+                    <div class="tariff-icon pink">💬</div>
+                    <h3>300 СМС</h3>
+                    <p>Текстовые сообщения всем контактам</p>
+                    <div class="tariff-value">300 СМС</div>
+                </div>
+                
+                <div class="tariff-card">
+                    <div class="tariff-icon lime">💼</div>
+                    <h3>Закрытый коворкинг</h3>
+                    <p>Доступ в фирменные коворкинги t2 на базе вузов</p>
+                </div>
+                
+                <div class="tariff-card">
+                    <div class="tariff-icon pink">☕</div>
+                    <h3>Скидки в кофейнях</h3>
+                    <p>10% скидка в Surf Coffee, Питькофе и кофейнях кампусов</p>
+                </div>
+                
+                <div class="tariff-card featured">
+                    <div class="tariff-icon dark">🎓</div>
+                    <h3>Бонусы за оценки</h3>
+                    <p>Скидки до 50% и розыгрыш призов за отличную учёбу</p>
+                </div>
+                
+                <div class="tariff-card">
+                    <div class="tariff-icon blue">💬</div>
+                    <h3>Безлимит на мессенджеры</h3>
+                    <p>MAX, ВКонтакте, Одноклассники, Telegram без расхода трафика</p>
+                </div>
+                
+                <div class="tariff-card">
+                    <div class="tariff-icon blue">🎥</div>
+                    <h3>Zoom и Moodle</h3>
+                    <p>Безлимитный доступ к образовательным платформам</p>
+                </div>
+                
+                <div class="tariff-card">
+                    <div class="tariff-icon lime">🌙</div>
+                    <h3>Ночной безлимит</h3>
+                    <p>С 00:00 до 6:00 во время летней и зимней сессий</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Price Banner -->
+    <div class="price-banner">
+        <div class="price">399 ₽<span class="price-period"> / месяц</span></div>
+        <p class="price-note">Специальная цена для студентов ЮФУ и ДГТУ</p>
+    </div>
+
+    <!-- Coworking Section -->
+    <section class="coworking" id="coworking">
+        <div class="container">
+            <span class="section-label">Пространства</span>
+            <h2 class="section-title">Коворкинги t2 на базе вузов</h2>
+            <p class="section-subtitle">Современные рабочие пространства прямо в университетах</p>
+            
+            <div class="coworking-grid">
+                <div class="coworking-card">
+                    <div class="coworking-card-bg yfu"></div>
+                    <div class="coworking-card-tag">ЮФУ</div>
+                    <div class="coworking-card-content">
+                        <h3>Главный корпус ЮФУ</h3>
+                        <p>ул. Большая Садовая, 105/42<br>Ростов-на-Дону</p>
+                    </div>
+                </div>
+                
+                <div class="coworking-card">
+                    <div class="coworking-card-bg dgtu"></div>
+                    <div class="coworking-card-tag">ДГТУ</div>
+                    <div class="coworking-card-content">
+                        <h3>Кампус «ДОНТЕХ»</h3>
+                        <p>площадь Гагарина, 1<br>Ростов-на-Дону</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Connection Section -->
+    <section class="connection" id="connect">
+        <div class="container">
+            <span class="section-label">Подключение</span>
+            <h2 class="section-title">Как подключиться?</h2>
+            <p class="section-subtitle">Три простых шага для активации тарифа t2 CAMPUS</p>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Получите справку</h3>
+                    <p>Закажите справку об обучении в деканате вашего вуза (ЮФУ или ДГТУ)</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Получите сертификат</h3>
+                    <p>Оформите сертификат на подключение в университете</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Посетите салон t2</h3>
+                    <p>Предоставьте документы в любом салоне t2 в Ростове-на-Дону</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <span class="section-label">FAQ</span>
+            <h2 class="section-title">Частые вопросы</h2>
+            <p class="section-subtitle">Ответы на популярные вопросы о тарифе t2 CAMPUS</p>
+            
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">Кто может подключить тариф t2 CAMPUS?</div>
+                    <div class="faq-answer">Тариф доступен действующим студентам ЮФУ и ДГТУ любого года обучения, любой специальности и уровня высшего образования (бакалавриат, специалитет, магистратура, базовое и специализированное высшее), кроме аспирантуры.</div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">Можно ли сохранить свой номер при подключении?</div>
+                    <div class="faq-answer">Да! Вы можете сохранить свой текущий номер телефона при переходе на тариф t2 CAMPUS. Процедура смены тарифа не требует смены номера.</div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">Как работает ночной безлимит?</div>
+                    <div class="faq-answer">Ночной безлимит действует с 00:00 до 6:00 утра в дни летней и зимней экзаменационных сессий согласно официальному расписанию вузов. В это время интернет из основного пакета не расходуется.</div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">Какие мессенджеры входят в безлимит?</div>
+                    <div class="faq-answer">В безлимит входят: MAX, ВКонтакте (VK), Одноклассники и Telegram. Трафик этих приложений не расходуется из основного пакета.</div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">Где действует скидка 10% на кофе?</div>
+                    <div class="faq-answer">Скидка 10% предоставляется:<br><br>
+                    <strong>Surf Coffee:</strong><br>
+                    • ул. Большая Садовая, 81/31<br>
+                    • Кировский проспект, 51Б<br>
+                    • ул. Пушкинская, 112<br>
+                    • Будённовский проспект, 97<br><br>
+                    <strong>Питькофе:</strong><br>
+                    • ул. Текучева, 236<br>
+                    • Театральный проспект, 47<br><br>
+                    <strong>А также</strong> во всех кофейнях внутри корпусов ЮФУ и ДГТУ.</div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">Как получить бонусы за хорошие оценки?</div>
+                    <div class="faq-answer"><strong>Скидка 30%</strong> на тариф на месяц после сессии при закрытии сессии на оценки 4 и 5.<br><br>
+                    <strong>Скидка 50%</strong> на тариф на месяц после сессии при закрытии сессии только на 5.<br><br>
+                    <strong>Розыгрыш призов:</strong> Студенты, заканчивающие учебный год без оценок 3 и с процентом оценок 5 не ниже 75%, участвуют в розыгрыше сертификатов на технику в салонах t2, мерча компании и долговременных скидок на абонентскую плату. Условия и призы могут изменяться.</div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">Как получить доступ к коворкингам?</div>
+                    <div class="faq-answer">Доступ предоставляется по студенческому билету и подтверждению подключения тарифа t2 CAMPUS. Коворкинги расположены:<br><br>
+                    • <strong>ЮФУ:</strong> ул. Большая Садовая, 105/42<br>
+                    • <strong>ДГТУ:</strong> кампус «ДОНТЕХ», площадь Гагарина, 1</div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">Что входит в безлимит на Zoom и Moodle?</div>
+                    <div class="faq-answer">Трафик платформ Zoom и Moodle не расходуется из основного пакета 60 ГБ. Вы можете участвовать в онлайн-занятиях и работать с образовательными материалами без ограничений.</div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">Нужно ли ежегодно подтверждать статус студента?</div>
+                    <div class="faq-answer">Да, для сохранения тарифа t2 CAMPUS необходимо ежегодно предоставлять актуальную справку об обучении в салоне t2.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>t2 CAMPUS</h4>
+                <p>Другие правила студенческой жизни. Специальный тариф для студентов ЮФУ и ДГТУ.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Партнёры</h4>
+                <p><a href="#">Южный федеральный университет (ЮФУ)</a></p>
+                <p><a href="#">Донской государственный технический университет (ДГТУ)</a></p>
+            </div>
+            <div class="footer-col">
+                <h4>Контакты</h4>
+                <p>Салоны t2 в Ростове-на-Дону</p>
+                <p>8 (800) 555-02-02</p>
+                <p>campus@t2.ru</p>
+            </div>
+            <div class="footer-col">
+                <h4>Документы</h4>
+                <p><a href="#">Условия тарифа</a></p>
+                <p><a href="#">Политика конфиденциальности</a></p>
+                <p><a href="#">Правила коворкингов</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 t2 CAMPUS. Все права защищены. Инициатива представлена для защиты перед жюри.</p>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                const isActive = item.classList.contains('active');
+                
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+                
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+        
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+        
+        // Fade-in Animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        document.querySelectorAll('.tariff-card, .step, .coworking-card, .faq-item').forEach(el => {
+            el.classList.add('fade-in');
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
